@@ -1,0 +1,105 @@
+# HumanGen data reader. Select with `data=humangen`.
+train:
+  _target_: simpleicl.datasets.humangen.dataset.HumanGenMixtureDataset
+  project_root: .
+  sources: [robotwin]
+  split: train
+  num_frames: 33
+  global_sample_stride: 1
+  action_video_freq_ratio: 4
+  window_stride: 1
+  robot_video_size: [384, 320]
+  human_video_size: [320, 448]
+  enable_icl: false
+  human_input_mode: video  # video | latent
+  human_num_frames: 121
+  max_dino_objects: 4
+  latent_root: /mnt/workspace/tusifan/wm/guood/simple-icl/data/121_human_latents # human_input_mode为latent才有用
+  human_video_suffix: generated_video_kling-v3.mp4
+  dino_suffix: generated_video_kling-v3_dinov2.npz
+  hands_suffix: generated_video_kling-v3_hands.pt
+  vjepa_suffix: generated_video_kling-v3_vjepa2.pt # [T,H,W,D] V-JEPA feature grid; no human_num_frames resampling
+  load_vjepa_features: false # loaded only in the enable_icl path; preserves the feature time axis
+  load_text_embedding_cache: true
+  text_embedding_cache_dir: /mnt/workspace/tusifan/wm/guood/simple-icl/data/cache/humangen/text_embeds
+  context_len: 128
+  normalization: quantile  # none | zscore | minmax | quantile
+  return_metadata: false
+  max_episodes: null  # diagnostic cap only; null reads every eligible episode
+  datasets:
+    agibot:
+      name: agibot
+      robot_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/agibot_data
+      human_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/human_data/agibot
+      icl_config: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/icl_configs/ICL_config_agibot.json
+      camera_keys: [observation.images.head, observation.images.hand_left, observation.images.hand_right]
+      stats_paths:
+        agibot_data: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/agibot_data/meta/action_stats.json
+    interna1:
+      name: interna1
+      robot_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/interna1_data
+      human_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/human_data/interna1
+      icl_config: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/icl_configs/ICL_config_interna1.json
+      camera_keys: [images.rgb.head, images.rgb.hand_left, images.rgb.hand_right]
+      stats_paths:
+        interna1_aloha: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/interna1_data/interna1_aloha/meta/action_stats.json
+        interna1_franka: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/interna1_data/interna1_franka/meta/action_stats.json
+        interna1_genie1: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/interna1_data/interna1_genie1/meta/action_stats.json
+        interna1_lift2: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/interna1_data/interna1_lift2/meta/action_stats.json
+    oxe:
+      name: oxe
+      robot_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/oxe_data
+      human_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/human_data/oxe
+      icl_config: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/icl_configs/ICL_config_oxe.json
+      camera_keys: [observation.images.image, null, null]
+      stats_paths:
+        bridge_oxe: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/oxe_data/bridge_oxe/meta/action_stats.json
+    robocoin:
+      name: robocoin
+      robot_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data
+      human_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/human_data/robocoin
+      icl_config: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/icl_configs/ICL_config_robocoin.json
+      camera_keys: [observation.images.image, null, null]
+      stats_paths:
+        RoboCOIN_AIRBOT: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_AIRBOT/meta/action_stats.json
+        RoboCOIN_AgiBot: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_AgiBot/meta/action_stats.json
+        RoboCOIN_alpha_bot: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_alpha_bot/meta/action_stats.json
+        RoboCOIN_Cobot_0: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_Cobot_0/meta/action_stats.json
+        RoboCOIN_Cobot_1: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_Cobot_1/meta/action_stats.json
+        RoboCOIN_Cobot_2: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_Cobot_2/meta/action_stats.json
+        RoboCOIN_R1_0: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_R1_0/meta/action_stats.json
+        RoboCOIN_R1_1: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_R1_1/meta/action_stats.json
+        RoboCOIN_RMC: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_RMC/meta/action_stats.json
+        RoboCOIN_Split_aloha: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_Split_aloha/meta/action_stats.json
+        RoboCOIN_Tianqin_A2: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robocoin_data/RoboCOIN_Tianqin_A2/meta/action_stats.json
+    robomind:
+      name: robomind
+      robot_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robomind_data
+      human_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/human_data/robomind
+      icl_config: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/icl_configs/ICL_config_robomind.json
+      camera_keys: [observation.images.image, null, null]
+      stats_paths:
+        robomind_agliex_3rgb: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robomind_data/robomind_agliex_3rgb/meta/action_stats.json
+        robomind_franka_1rgb: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robomind_data/robomind_franka_1rgb/meta/action_stats.json
+        robomind_franka_3rgb: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robomind_data/robomind_franka_3rgb/meta/action_stats.json
+        robomind_tienkung_gello_1rgb: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robomind_data/robomind_tienkung_gello_1rgb/meta/action_stats.json
+        robomind_ur: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robomind_data/robomind_ur/meta/action_stats.json
+    robotwin:
+      name: robotwin
+      robot_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robotwin_data
+      human_root: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/human_data/robotwin
+      icl_config: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/icl_configs/ICL_config_robotwin.json
+      camera_keys:
+        - observation.images.cam_high
+        - observation.images.cam_left_wrist
+        - observation.images.cam_right_wrist
+      stats_paths:
+        __source__: /mnt/workspace/tusifan/wm/guood/Zero-WAM/data/HumanGen/robotwin_data/meta/action_stats.json
+      excluded_task_names:
+        - move_stapler_pad
+        - open_microwave
+        - place_object_scale
+        - place_bread_basket
+        - place_empty_cup
+        - stack_blocks_three
+        - stamp_seal
